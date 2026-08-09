@@ -1,5 +1,6 @@
 package com.codingshuttle.linkedInProject.postsService.controller;
 
+import com.codingshuttle.linkedInProject.postsService.auth.AuthContextHolder;
 import com.codingshuttle.linkedInProject.postsService.dto.PostCreateRequestDto;
 import com.codingshuttle.linkedInProject.postsService.dto.PostDto;
 import com.codingshuttle.linkedInProject.postsService.service.PostService;
@@ -10,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/core")
@@ -27,6 +27,7 @@ public class PostController {
 
     @GetMapping("/{post_id}")
     public ResponseEntity<PostDto> getPostById(@PathVariable Long post_id){
+        Long userId= AuthContextHolder.getCurrentUserId();
         return new ResponseEntity<>(postService.getPostById(post_id),HttpStatus.OK);
     }
 
