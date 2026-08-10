@@ -1,0 +1,19 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    consumer:
+      group-id: notification-service
+
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.LongDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+
+        spring.json.trusted.packages: "*"
+        spring.json.use.type.headers: true
+        spring.json.type.mapping: |
+          com.codingshuttle.linkedInProject.postsService.event.PostCreatedEvent:com.codingshuttle.linkedInProject.NotificationService.event.PostCreatedEvent,
+          com.codingshuttle.linkedInProject.postsService.event.PostLikedEvent:com.codingshuttle.linkedInProject.NotificationService.event.PostLikedEvent

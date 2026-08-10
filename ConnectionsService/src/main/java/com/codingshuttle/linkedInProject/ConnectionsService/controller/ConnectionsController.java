@@ -1,6 +1,6 @@
 package com.codingshuttle.linkedInProject.ConnectionsService.controller;
 
-import com.codingshuttle.linkedInProject.ConnectionsService.entity.Person;
+import com.codingshuttle.linkedInProject.ConnectionsService.dto.PersonDto;
 import com.codingshuttle.linkedInProject.ConnectionsService.service.ConnectionsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,7 +19,7 @@ public class ConnectionsController {
     private final ConnectionsService connectionsService;
 
     @GetMapping("/{userId}/first-degree")
-    public ResponseEntity<List<Person>> getFirstDegreeConnections(@PathVariable Long userId){
+    public ResponseEntity<List<PersonDto>> getFirstDegreeConnections(@PathVariable Long userId){
         return new ResponseEntity<>(connectionsService.getFirstDegreeConnections(userId), HttpStatus.OK);
     }
 

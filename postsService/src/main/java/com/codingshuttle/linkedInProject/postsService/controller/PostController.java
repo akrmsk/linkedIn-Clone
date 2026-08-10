@@ -5,7 +5,6 @@ import com.codingshuttle.linkedInProject.postsService.dto.PostCreateRequestDto;
 import com.codingshuttle.linkedInProject.postsService.dto.PostDto;
 import com.codingshuttle.linkedInProject.postsService.service.PostService;
 import lombok.RequiredArgsConstructor;
-import org.modelmapper.ModelMapper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,17 +16,14 @@ import java.util.List;
 public class PostController {
 
     private final PostService postService;
-    private final ModelMapper modelMapper;
-
 
     @PostMapping
-    public ResponseEntity<PostDto> createPost(@RequestBody PostCreateRequestDto postCreateRequestDto,Long userId){
-        return new ResponseEntity<>(postService.createPost(postCreateRequestDto,1L), HttpStatus.CREATED);
+    public ResponseEntity<PostDto> createPost(@RequestBody PostCreateRequestDto postCreateRequestDto){
+        return new ResponseEntity<>(postService.createPost(postCreateRequestDto,AuthContextHolder.getCurrentUserId()), HttpStatus.CREATED);
     }
 
     @GetMapping("/{post_id}")
     public ResponseEntity<PostDto> getPostById(@PathVariable Long post_id){
-        Long userId= AuthContextHolder.getCurrentUserId();
         return new ResponseEntity<>(postService.getPostById(post_id),HttpStatus.OK);
     }
 
