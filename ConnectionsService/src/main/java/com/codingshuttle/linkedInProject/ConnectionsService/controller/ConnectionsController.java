@@ -23,4 +23,25 @@ public class ConnectionsController {
         return new ResponseEntity<>(connectionsService.getFirstDegreeConnections(userId), HttpStatus.OK);
     }
 
+    @GetMapping("/{userId}/second-degree")
+    public ResponseEntity<List<PersonDto>> getSecondDegreeConnections(@PathVariable Long userId){
+        return new ResponseEntity<>(connectionsService.getSecondDegreeConnections(userId), HttpStatus.OK);
+    }
+
+    @GetMapping("/{userId}/third-degree")
+    public ResponseEntity<List<PersonDto>> getThirdDegreeConnections(@PathVariable Long userId){
+        return new ResponseEntity<>(connectionsService.getThirdDegreeConnections(userId), HttpStatus.OK);
+    }
+
+    @GetMapping("/{userId}/request-sent")
+    public ResponseEntity<List<PersonDto>> getAllRequestsSent(@PathVariable Long userId){
+        return new ResponseEntity<>(connectionsService.getAllRequestsSent(userId),HttpStatus.OK);
+    }
+
+    @GetMapping("/{userId}/request-recieved")
+    public ResponseEntity<List<PersonDto>> getAllRequestsReceived(@PathVariable Long userId){
+        return new ResponseEntity<>(connectionsService.getAllRequestsReceived(userId),HttpStatus.OK);
+    }
+
+
 }
