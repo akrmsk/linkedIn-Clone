@@ -28,7 +28,6 @@ spring:
               predicates:
                 - Path=/connections/**
               filters:
-                - StripPrefix=1
                 - name: AuthenticationFilter
 
 server:

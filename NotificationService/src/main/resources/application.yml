@@ -14,6 +14,4 @@ spring:
 
         spring.json.trusted.packages: "*"
         spring.json.use.type.headers: true
-        spring.json.type.mapping: |
-          com.codingshuttle.linkedInProject.postsService.event.PostCreatedEvent:com.codingshuttle.linkedInProject.NotificationService.event.PostCreatedEvent,
-          com.codingshuttle.linkedInProject.postsService.event.PostLikedEvent:com.codingshuttle.linkedInProject.NotificationService.event.PostLikedEvent
+        spring.json.type.mapping: com.codingshuttle.linkedInProject.postsService.event.PostCreatedEvent:com.codingshuttle.linkedInProject.NotificationService.event.PostCreatedEvent,com.codingshuttle.linkedInProject.postsService.event.PostLikedEvent:com.codingshuttle.linkedInProject.NotificationService.event.PostLikedEvent,com.codingshuttle.linkedInProject.ConnectionsService.event.ConnectionRequestedEvent:com.codingshuttle.linkedInProject.NotificationService.event.ConnectionRequestedEvent,com.codingshuttle.linkedInProject.ConnectionsService.event.ConnectionAcceptedEvent:com.codingshuttle.linkedInProject.NotificationService.event.ConnectionAcceptedEvent

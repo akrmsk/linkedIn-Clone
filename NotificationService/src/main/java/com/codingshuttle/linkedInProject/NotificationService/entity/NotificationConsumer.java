@@ -2,6 +2,8 @@ package com.codingshuttle.linkedInProject.NotificationService.entity;
 
 import com.codingshuttle.linkedInProject.NotificationService.client.ConnectionServiceClient;
 import com.codingshuttle.linkedInProject.NotificationService.dto.PersonDto;
+import com.codingshuttle.linkedInProject.NotificationService.event.ConnectionAcceptedEvent;
+import com.codingshuttle.linkedInProject.NotificationService.event.ConnectionRequestedEvent;
 import com.codingshuttle.linkedInProject.NotificationService.event.PostCreatedEvent;
 import com.codingshuttle.linkedInProject.NotificationService.event.PostLikedEvent;
 import com.codingshuttle.linkedInProject.NotificationService.repository.NotificationRepository;
@@ -56,6 +58,28 @@ public class NotificationConsumer {
                 postLikedEvent.getLikedUserId(),
                 postLikedEvent.getPostId()
         );
+        notificationRepository.save(notification);
+    }
+
+    @KafkaListener(topics = "connection-requested-topic")
+    public void connectionRequestedTopicConsume(ConnectionRequestedEvent connectionRequestedEvent){
+        Long receiverId= connectionRequestedEvent.getReceiverId();
+        Long senderId= connectionRequestedEvent.getSenderId();
+        Notification notification=Notification.builder()
+                .userId(receiverId)
+                .message("User " + senderId + " sent you a connection request")
+                .build();
+        notificationRepository.save(notification);
+    }
+
+    @KafkaListener(topics = "connection-accepted-topic")
+    public void connectionAcceptedTopicConsume(ConnectionAcceptedEvent connectionAcceptedEvent){
+        Long receiverId= connectionAcceptedEvent.getReceiverId();
+        Long senderId= connectionAcceptedEvent.getSenderId();
+        Notification notification=Notification.builder()
+                .userId(senderId)
+                .message("User " + receiverId + " accepted your connection request")
+                .build();
         notificationRepository.save(notification);
     }
 

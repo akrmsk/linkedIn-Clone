@@ -5,10 +5,7 @@ import com.codingshuttle.linkedInProject.ConnectionsService.service.ConnectionsS
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -38,10 +35,32 @@ public class ConnectionsController {
         return new ResponseEntity<>(connectionsService.getAllRequestsSent(userId),HttpStatus.OK);
     }
 
-    @GetMapping("/{userId}/request-recieved")
+    @GetMapping("/{userId}/request-received")
     public ResponseEntity<List<PersonDto>> getAllRequestsReceived(@PathVariable Long userId){
         return new ResponseEntity<>(connectionsService.getAllRequestsReceived(userId),HttpStatus.OK);
     }
+
+    @PostMapping(path = "/request/{userId}")
+    public ResponseEntity<Void> sendConnectionRequest(@PathVariable Long userId){
+        connectionsService.sendConnectionRequest(userId);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/request/{senderId}/accept")
+    public ResponseEntity<Void> acceptConnectionRequest(@PathVariable Long senderId) {
+        connectionsService.acceptConnectionRequest(senderId);
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/request/{senderId}/reject")
+    public ResponseEntity<Void> rejectConnectionRequest(@PathVariable Long senderId) {
+        connectionsService.rejectConnectionRequest(senderId);
+        return ResponseEntity.ok().build();
+    }
+
+
+
+
 
 
 }
