@@ -24,11 +24,12 @@ public class PostService {
     private final KafkaTemplate<Long,PostCreatedEvent> postCreatedEventKafkaTemplate;
 
 
-    public PostDto createPost(PostCreateRequestDto postCreateRequestDto,Long userId) {
+    public PostDto createPost(PostCreateRequestDto postCreateRequestDto,Long userId, String imageUrl) {
         Post post=new Post();
         post.setContent(postCreateRequestDto.getContent());
         post.setUserId(userId);
         post.setCreatedAt(LocalDateTime.now());
+        post.setImageUrl(imageUrl);
         postRepository.save(post);
 
         //create post created event

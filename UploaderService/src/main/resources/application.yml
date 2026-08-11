@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: uploader-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+server:
+  port: 9060
+  servlet:
+    context-path: /uploads
+
+cloudinary:
+  cloud-name: cdxgjr5g
+  api-key: 265132555771686
+  api-secret: aLsS2K9DsP_CMlWBswNUFOB9JLQ
